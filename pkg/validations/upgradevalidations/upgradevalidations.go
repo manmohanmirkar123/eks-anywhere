@@ -9,6 +9,7 @@ var SkippableValidations = []string{
 	validations.PDB,
 	validations.VSphereUserPriv,
 	validations.EksaVersionSkew,
+	validations.PackageBundleKubeVersion,
 }
 
 func New(opts *validations.Opts) *UpgradeValidations {

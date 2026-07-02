@@ -205,6 +205,17 @@ func (u *UpgradeValidations) PreflightValidations(ctx context.Context) []validat
 	} else {
 		u.Opts.Spec.Cluster.DisableEksaVersionSkewCheck()
 	}
+	if !u.Opts.SkippedValidations[validations.PackageBundleKubeVersion] {
+		upgradeValidations = append(
+			upgradeValidations,
+			func() *validations.ValidationResult {
+				return &validations.ValidationResult{
+					Name:        "validate active package bundle matches cluster Kubernetes version",
+					Remediation: "activate a curated packages bundle for the target Kubernetes version before upgrading the cluster: https://anywhere.eks.amazonaws.com/docs/packages/packagebundles/#activating-a-package-bundle",
+					Err:         ValidatePackageBundleKubeVersion(ctx, u.Opts.Spec.Cluster, u.Opts.ManagementCluster, k),
+				}
+			})
+	}
 	return upgradeValidations
 }
 

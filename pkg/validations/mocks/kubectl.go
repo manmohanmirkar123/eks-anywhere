@@ -8,11 +8,12 @@ import (
 	context "context"
 	reflect "reflect"
 
-	v1alpha1 "github.com/aws/eks-anywhere/pkg/api/v1alpha1"
+	v1alpha1 "github.com/aws/eks-anywhere-packages/api/v1alpha1"
+	v1alpha10 "github.com/aws/eks-anywhere/pkg/api/v1alpha1"
 	kubernetes "github.com/aws/eks-anywhere/pkg/clients/kubernetes"
 	executables "github.com/aws/eks-anywhere/pkg/executables"
 	types "github.com/aws/eks-anywhere/pkg/types"
-	v1alpha10 "github.com/aws/eks-anywhere/release/api/v1alpha1"
+	v1alpha11 "github.com/aws/eks-anywhere/release/api/v1alpha1"
 	gomock "github.com/golang/mock/gomock"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
@@ -41,10 +42,10 @@ func (m *MockKubectlClient) EXPECT() *MockKubectlClientMockRecorder {
 }
 
 // GetBundles mocks base method.
-func (m *MockKubectlClient) GetBundles(ctx context.Context, kubeconfigFile, name, namespace string) (*v1alpha10.Bundles, error) {
+func (m *MockKubectlClient) GetBundles(ctx context.Context, kubeconfigFile, name, namespace string) (*v1alpha11.Bundles, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetBundles", ctx, kubeconfigFile, name, namespace)
-	ret0, _ := ret[0].(*v1alpha10.Bundles)
+	ret0, _ := ret[0].(*v1alpha11.Bundles)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -71,10 +72,10 @@ func (mr *MockKubectlClientMockRecorder) GetClusters(ctx, cluster interface{}) *
 }
 
 // GetEksaAWSIamConfig mocks base method.
-func (m *MockKubectlClient) GetEksaAWSIamConfig(ctx context.Context, awsIamConfigName, kubeconfigFile, namespace string) (*v1alpha1.AWSIamConfig, error) {
+func (m *MockKubectlClient) GetEksaAWSIamConfig(ctx context.Context, awsIamConfigName, kubeconfigFile, namespace string) (*v1alpha10.AWSIamConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaAWSIamConfig", ctx, awsIamConfigName, kubeconfigFile, namespace)
-	ret0, _ := ret[0].(*v1alpha1.AWSIamConfig)
+	ret0, _ := ret[0].(*v1alpha10.AWSIamConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -86,10 +87,10 @@ func (mr *MockKubectlClientMockRecorder) GetEksaAWSIamConfig(ctx, awsIamConfigNa
 }
 
 // GetEksaCluster mocks base method.
-func (m *MockKubectlClient) GetEksaCluster(ctx context.Context, cluster *types.Cluster, clusterName string) (*v1alpha1.Cluster, error) {
+func (m *MockKubectlClient) GetEksaCluster(ctx context.Context, cluster *types.Cluster, clusterName string) (*v1alpha10.Cluster, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaCluster", ctx, cluster, clusterName)
-	ret0, _ := ret[0].(*v1alpha1.Cluster)
+	ret0, _ := ret[0].(*v1alpha10.Cluster)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -101,10 +102,10 @@ func (mr *MockKubectlClientMockRecorder) GetEksaCluster(ctx, cluster, clusterNam
 }
 
 // GetEksaFluxConfig mocks base method.
-func (m *MockKubectlClient) GetEksaFluxConfig(ctx context.Context, fluxConfigName, kubeconfigFile, namespace string) (*v1alpha1.FluxConfig, error) {
+func (m *MockKubectlClient) GetEksaFluxConfig(ctx context.Context, fluxConfigName, kubeconfigFile, namespace string) (*v1alpha10.FluxConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaFluxConfig", ctx, fluxConfigName, kubeconfigFile, namespace)
-	ret0, _ := ret[0].(*v1alpha1.FluxConfig)
+	ret0, _ := ret[0].(*v1alpha10.FluxConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -116,10 +117,10 @@ func (mr *MockKubectlClientMockRecorder) GetEksaFluxConfig(ctx, fluxConfigName, 
 }
 
 // GetEksaGitOpsConfig mocks base method.
-func (m *MockKubectlClient) GetEksaGitOpsConfig(ctx context.Context, gitOpsConfigName, kubeconfigFile, namespace string) (*v1alpha1.GitOpsConfig, error) {
+func (m *MockKubectlClient) GetEksaGitOpsConfig(ctx context.Context, gitOpsConfigName, kubeconfigFile, namespace string) (*v1alpha10.GitOpsConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaGitOpsConfig", ctx, gitOpsConfigName, kubeconfigFile, namespace)
-	ret0, _ := ret[0].(*v1alpha1.GitOpsConfig)
+	ret0, _ := ret[0].(*v1alpha10.GitOpsConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -131,10 +132,10 @@ func (mr *MockKubectlClientMockRecorder) GetEksaGitOpsConfig(ctx, gitOpsConfigNa
 }
 
 // GetEksaOIDCConfig mocks base method.
-func (m *MockKubectlClient) GetEksaOIDCConfig(ctx context.Context, oidcConfigName, kubeconfigFile, namespace string) (*v1alpha1.OIDCConfig, error) {
+func (m *MockKubectlClient) GetEksaOIDCConfig(ctx context.Context, oidcConfigName, kubeconfigFile, namespace string) (*v1alpha10.OIDCConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaOIDCConfig", ctx, oidcConfigName, kubeconfigFile, namespace)
-	ret0, _ := ret[0].(*v1alpha1.OIDCConfig)
+	ret0, _ := ret[0].(*v1alpha10.OIDCConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -146,10 +147,10 @@ func (mr *MockKubectlClientMockRecorder) GetEksaOIDCConfig(ctx, oidcConfigName, 
 }
 
 // GetEksaTinkerbellDatacenterConfig mocks base method.
-func (m *MockKubectlClient) GetEksaTinkerbellDatacenterConfig(ctx context.Context, tinkerbellDatacenterConfigName, kubeconfigFile, namespace string) (*v1alpha1.TinkerbellDatacenterConfig, error) {
+func (m *MockKubectlClient) GetEksaTinkerbellDatacenterConfig(ctx context.Context, tinkerbellDatacenterConfigName, kubeconfigFile, namespace string) (*v1alpha10.TinkerbellDatacenterConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaTinkerbellDatacenterConfig", ctx, tinkerbellDatacenterConfigName, kubeconfigFile, namespace)
-	ret0, _ := ret[0].(*v1alpha1.TinkerbellDatacenterConfig)
+	ret0, _ := ret[0].(*v1alpha10.TinkerbellDatacenterConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -161,10 +162,10 @@ func (mr *MockKubectlClientMockRecorder) GetEksaTinkerbellDatacenterConfig(ctx, 
 }
 
 // GetEksaTinkerbellMachineConfig mocks base method.
-func (m *MockKubectlClient) GetEksaTinkerbellMachineConfig(ctx context.Context, tinkerbellMachineConfigName, kubeconfigFile, namespace string) (*v1alpha1.TinkerbellMachineConfig, error) {
+func (m *MockKubectlClient) GetEksaTinkerbellMachineConfig(ctx context.Context, tinkerbellMachineConfigName, kubeconfigFile, namespace string) (*v1alpha10.TinkerbellMachineConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaTinkerbellMachineConfig", ctx, tinkerbellMachineConfigName, kubeconfigFile, namespace)
-	ret0, _ := ret[0].(*v1alpha1.TinkerbellMachineConfig)
+	ret0, _ := ret[0].(*v1alpha10.TinkerbellMachineConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -176,10 +177,10 @@ func (mr *MockKubectlClientMockRecorder) GetEksaTinkerbellMachineConfig(ctx, tin
 }
 
 // GetEksaVSphereDatacenterConfig mocks base method.
-func (m *MockKubectlClient) GetEksaVSphereDatacenterConfig(ctx context.Context, vsphereDatacenterConfigName, kubeconfigFile, namespace string) (*v1alpha1.VSphereDatacenterConfig, error) {
+func (m *MockKubectlClient) GetEksaVSphereDatacenterConfig(ctx context.Context, vsphereDatacenterConfigName, kubeconfigFile, namespace string) (*v1alpha10.VSphereDatacenterConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetEksaVSphereDatacenterConfig", ctx, vsphereDatacenterConfigName, kubeconfigFile, namespace)
-	ret0, _ := ret[0].(*v1alpha1.VSphereDatacenterConfig)
+	ret0, _ := ret[0].(*v1alpha10.VSphereDatacenterConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -204,6 +205,21 @@ func (mr *MockKubectlClientMockRecorder) GetObject(ctx, resourceType, name, name
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetObject", reflect.TypeOf((*MockKubectlClient)(nil).GetObject), ctx, resourceType, name, namespace, kubeconfig, obj)
 }
 
+// GetPackageBundleController mocks base method.
+func (m *MockKubectlClient) GetPackageBundleController(ctx context.Context, kubeconfigFile, clusterName string) (v1alpha1.PackageBundleController, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetPackageBundleController", ctx, kubeconfigFile, clusterName)
+	ret0, _ := ret[0].(v1alpha1.PackageBundleController)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetPackageBundleController indicates an expected call of GetPackageBundleController.
+func (mr *MockKubectlClientMockRecorder) GetPackageBundleController(ctx, kubeconfigFile, clusterName interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPackageBundleController", reflect.TypeOf((*MockKubectlClient)(nil).GetPackageBundleController), ctx, kubeconfigFile, clusterName)
+}
+
 // List mocks base method.
 func (m *MockKubectlClient) List(ctx context.Context, kubeconfig string, list kubernetes.ObjectList, opts ...kubernetes.ListOption) error {
 	m.ctrl.T.Helper()
@@ -224,10 +240,10 @@ func (mr *MockKubectlClientMockRecorder) List(ctx, kubeconfig, list interface{},
 }
 
 // SearchIdentityProviderConfig mocks base method.
-func (m *MockKubectlClient) SearchIdentityProviderConfig(ctx context.Context, ipName, kind, kubeconfigFile, namespace string) ([]*v1alpha1.VSphereDatacenterConfig, error) {
+func (m *MockKubectlClient) SearchIdentityProviderConfig(ctx context.Context, ipName, kind, kubeconfigFile, namespace string) ([]*v1alpha10.VSphereDatacenterConfig, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "SearchIdentityProviderConfig", ctx, ipName, kind, kubeconfigFile, namespace)
-	ret0, _ := ret[0].([]*v1alpha1.VSphereDatacenterConfig)
+	ret0, _ := ret[0].([]*v1alpha10.VSphereDatacenterConfig)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
